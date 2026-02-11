@@ -1,0 +1,92 @@
+import streamlit as st
+import math
+
+# -------------------- PAGE CONFIG --------------------
+st.set_page_config(page_title="My First App", page_icon="🚀", layout="centered")
+
+# -------------------- GLOBAL STYLING --------------------
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    color: gold;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# -------------------- MAIN TITLE --------------------
+st.title("🚀 My Streamlit Dashboard")
+st.divider()
+
+
+# -------------------- SIDEBAR --------------------
+st.sidebar.title("📌 Dashboard Menu")
+auto_save = st.sidebar.checkbox("Enable Auto-Save ♻️")
+
+choice = st.sidebar.radio(
+    "Extensions -",
+    ["📁 File Explorer", "💬 Chat With AI", "🧮 Calculate", "🪪 Contact", "⚙️ Settings"]
+)
+
+st.divider()
+
+
+# -------------------- FILE EXPLORER --------------------
+if choice == "📁 File Explorer":
+    st.subheader("📁 File Explorer")
+    st.write("Select Your Files Below:")
+    st.file_uploader("Upload File")
+
+
+# -------------------- CHAT SECTION --------------------
+elif choice == "💬 Chat With AI":
+    st.subheader("💬 Chat With AI")
+    st.button("👁️ Developer Mode On/Off")
+    st.file_uploader("+ Add Files")
+    st.divider()
+
+    st.date_input("Select Date of Appointment")
+    st.selectbox(
+        "Choose Model -",
+        ["--- Select Model ---", "Google-Flan 2.5", "Gemini AI 3.5", "Claude 2.0"]
+    )
+    st.chat_input("Drop your Query")
+
+
+# -------------------- CALCULATOR --------------------
+elif choice == "🧮 Calculate":
+    st.subheader("🧮 Interest Calculator")
+
+    P = st.number_input("Enter Principal Value:", min_value=0.0, value=1000.0)
+    R = st.number_input("Enter Rate (%):", min_value=0.0, value=5.0)
+    T = st.number_input("Enter Time (Years):", min_value=0.0, value=1.0)
+
+    operation = st.selectbox("Select Type of Interest:", ["Simple Interest (SI)", "Compound Interest (CI)"])
+
+    result = 0
+
+    if operation == "Simple Interest (SI)":
+        result = (P * R * T) / 100
+
+    elif operation == "Compound Interest (CI)":
+        result = P * (math.pow((1 + R / 100), T)) - P
+
+    st.divider()
+    st.success(f"Interest Amount: ₹ {round(result, 2)}")
+
+
+# -------------------- CONTACT --------------------
+elif choice == "🪪 Contact":
+    st.subheader("🪪 Contact Us")
+    name = st.text_input("Enter Your Name")
+    message = st.text_area("Enter Your Message")
+
+    if st.button("Submit"):
+        st.success(f"Thank you {name}, we received your message!")
+
+
+# -------------------- SETTINGS --------------------
+elif choice == "⚙️ Settings":
+    st.subheader("⚙️ Settings")
+    st.write("Settings panel coming soon...")
